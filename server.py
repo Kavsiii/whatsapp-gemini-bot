@@ -50,7 +50,7 @@ def create_app(settings=None, provider=None):
             raise HTTPException(400, "Malformed webhook form.") from exc
         form = FormData(pairs)
         signature = request.headers.get("X-Twilio-Signature", "")
-        if not signature or not validator.validate(str(request.url), form, signature):
+        if not signature or not validator.validate(settings.webhook_url, form, signature):
             raise HTTPException(403, "Invalid Twilio signature.")
         if len(form) != len(pairs):
             raise HTTPException(422, "Duplicate form fields.")
