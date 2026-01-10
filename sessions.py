@@ -35,6 +35,9 @@ class Sessions:
 
     def reserve(self, event):
         now = monotonic()
+        for sender, (updated, _turns) in list(self.history.items()):
+            if now - updated >= SESSION_TTL:
+                self.clear(sender)
         while self.completed and now - next(iter(self.completed.values())) >= EVENT_TTL:
             self.completed.popitem(last=False)
         if event in self.active or event in self.completed:

@@ -91,8 +91,9 @@ def create_app(settings=None, provider=None):
                         reply = clean_text(await provider(text, sessions.recent(sender)), 1400)
                         if not reply:
                             raise RuntimeError("Gemini did not return a text reply.")
-                        sessions.save(sender, text, reply)
                     response = twiml(reply)
+                    if text.casefold() != "/clear":
+                        sessions.save(sender, text, reply)
                     delivered = True
                     return response
         except (RuntimeError, TimeoutError) as exc:
