@@ -12,6 +12,7 @@ class Sessions:
     def __init__(self):
         self.history = {}
         self.active = set()
+        # TODO: Keep the delivery ledger across restarts before moving beyond the sandbox.
         self.completed = OrderedDict()
         self.locks = {}
 
